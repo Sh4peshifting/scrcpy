@@ -70,11 +70,11 @@ write_packet(struct sc_v4l2_sink *vs, AVPacket *packet) {
 
     rescale_packet(vs, packet);
 
-    bool ok = av_write_frame(vs->format_ctx, packet) >= 0;
-
-    // Failing to write the last frame is not very serious, no future frame may
-    // depend on it, so the resulting file will still be valid
-    (void) ok;
+    int ret = av_write_frame(vs->format_ctx, packet);
+    if (ret < 0) {
+        LOGE("Failed to write v4l2 frame: %s", av_err2str(ret));
+        return false;
+    }
 
     return true;
 }
@@ -130,6 +130,10 @@ run_v4l2_sink(void *data) {
         av_frame_unref(vs->frame);
         if (!ok) {
             LOGE("Could not send frame to v4l2 sink");
+            // Reject further frames
+            sc_mutex_lock(&vs->mutex);
+            vs->stopped = true;
+            sc_mutex_unlock(&vs->mutex);
             break;
         }
     }
@@ -174,13 +178,13 @@ sc_v4l2_sink_open(struct sc_v4l2_sink *vs, const AVCodecContext *ctx,
     const AVCodec *encoder = avcodec_find_encoder(AV_CODEC_ID_RAWVIDEO);
     if (!encoder) {
         LOGE("Raw video encoder not found");
-        return false;
+        goto error_cond_destroy;
     }
 
     vs->format_ctx = avformat_alloc_context();
     if (!vs->format_ctx) {
         LOG_OOM();
-        return false;
+        goto error_cond_destroy;
     }
 
     vs->format_ctx->oformat = format;

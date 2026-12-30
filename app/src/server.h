@@ -52,6 +52,7 @@ struct sc_server_params {
     bool control;
     uint32_t display_id;
     const char *new_display;
+    const char *vd_name;
     enum sc_display_ime_policy display_ime_policy;
     bool video;
     bool audio;
@@ -74,6 +75,7 @@ struct sc_server_params {
     bool camera_torch;
     bool vd_destroy_content;
     bool vd_system_decorations;
+    bool vd_desktop_mode;
     bool keep_active;
     bool flex_display;
     bool ignore_video_encoder_constraints;

@@ -1,13 +1,17 @@
-Experimental secure capture fork based on upstream scrcpy v5.0.1.
+Experimental scrcpy fork based on [v5.2](https://github.com/Genymobile/scrcpy/releases/tag/v5.2),
+synced through [04ef9f6](https://github.com/Genymobile/scrcpy/commit/04ef9f60945843dd14b3a10ae8c1c6d40d71a224).
 
-- Add `--capture-secure` to mirror `FLAG_SECURE` windows on rooted Android 12+.
-- Combine system-UID SurfaceControl capture on Android 12-13 with the root-UID
-  DisplayManager approach from [vvb2060's PR #4947](https://github.com/Genymobile/scrcpy/pull/4947)
-  on Android 14+.
-- Use shell identity for ordinary Binder calls and restore it after privileged
-  display creation; preserve audio options, clipboard and UHID input.
-- Launch automatically through `su -c`, or reuse an already rooted adbd.
-- Reject unsupported capture modes and report secure-display failures explicitly.
+### Changes since v5.0.1-secure.1
+
+- Incorporates [v5.1](https://github.com/Genymobile/scrcpy/releases/tag/v5.1)
+  improvements to recording, hardware decoding fallback, manual rotation and
+  window sizing on high-DPI displays.
+- Includes the upstream virtual display options `--vd-name` and
+  `--vd-desktop-mode`, the Quest 1 capture fix and shell completion fixes.
+- Retains opt-in `--capture-secure` for existing displays on rooted Android 12+
+  devices. This mode cannot be combined with `--new-display`.
+
+### Windows quick start
 
 Extract the complete Windows ZIP and run:
 

@@ -39,6 +39,7 @@ public class ScreenCapture extends SurfaceCapture {
     private final float angle;
     private final boolean captureSecure;
     private boolean secureDisplayFailed;
+    private final String vdName;
 
     private VideoConstraints videoConstraints;
 
@@ -64,6 +65,7 @@ public class ScreenCapture extends SurfaceCapture {
         assert captureOrientation != null;
         this.angle = options.getAngle();
         this.captureSecure = options.getCaptureSecure();
+        this.vdName = options.getVDName();
     }
 
     @Override
@@ -188,10 +190,11 @@ public class ScreenCapture extends SurfaceCapture {
     private void startRegularDisplay(Surface surface, Size inputSize) {
         try {
             virtualDisplay = ServiceManager.getDisplayManager()
-                    .createVirtualDisplay("scrcpy", inputSize.getWidth(), inputSize.getHeight(), displayId, surface);
+                    .createVirtualDisplay(vdName, inputSize.getWidth(), inputSize.getHeight(), displayId, surface);
             Ln.d("Display: using DisplayManager API");
         } catch (Exception displayManagerException) {
-            if (Build.BRAND.equalsIgnoreCase("oculus") && Build.MODEL.toLowerCase(Locale.ROOT).startsWith("quest")) {
+            // Search for "quest " (with a space) to match "quest 2" and "quest 3", but not "quest"
+            if (Build.BRAND.equalsIgnoreCase("oculus") && Build.MODEL.toLowerCase(Locale.ROOT).startsWith("quest ")) {
                 // Workaround for buggy createVirtualDisplay on Quest
                 try {
                     virtualDisplay = (VirtualDisplay) VirtualDisplay.class.getDeclaredConstructors()[0].newInstance(null, null, null, surface);

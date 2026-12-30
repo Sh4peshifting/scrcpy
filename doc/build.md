@@ -118,7 +118,7 @@ It will generate win32 and win64 releases into `dist/`.
 From Windows, you need [MSYS2] to build the project. From an MSYS2 terminal,
 install the required packages:
 
-[MSYS2]: http://www.msys2.org/
+[MSYS2]: https://www.msys2.org/
 
 ```bash
 # runtime dependencies
@@ -237,10 +237,10 @@ install` must be run as root)._
 
 #### Option 2: Use prebuilt server
 
- - [`scrcpy-server-v5.0.1`][direct-scrcpy-server]  
-   <sub>SHA-256: `764eb6f79811d5211fe9df341120882ba9994c7a61b897d7bf3fb662e53bc536`</sub>
+ - [`scrcpy-server-v5.2`][direct-scrcpy-server]  
+   <sub>SHA-256: `24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56`</sub>
 
-[direct-scrcpy-server]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-server-v5.0.1
+[direct-scrcpy-server]: https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-server-v5.2
 
 Download the prebuilt server somewhere, and specify its path during the Meson
 configuration:

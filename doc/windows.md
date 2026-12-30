@@ -6,17 +6,17 @@
 
 Download the [latest release]:
 
- - [`scrcpy-win64-v5.0.1.zip`][direct-win64] (64-bit)  
-   <sub>SHA-256: `b12a2c4ee8be317422451fc7dcf8ee20a71b5ea7ef9ad73ddd825a25316227a5`</sub>
- - [`scrcpy-win32-v5.0.1.zip`][direct-win32] (32-bit)  
-   <sub>SHA-256: `0cb65ebf1bce892fa4d1502d699af0c7a1a7f24d7febcb9ef72894e3f23fc2ad`</sub>
- - [`scrcpy-winarm64-v5.0.1.zip`][direct-win32] (ARM 64-bit)  
-   <sub>SHA-256: `16c3fc2068df64946f670e3504b4752073ebae47a416a45b46e79a5ab19c689b`</sub>
+ - [`scrcpy-win64-v5.2.zip`][direct-win64] (64-bit)  
+   <sub>SHA-256: `f5f70ed1f7fa09577f1b6d79743623bfd52f325c5e4d3c37eec6771d8234e0fa`</sub>
+ - [`scrcpy-win32-v5.2.zip`][direct-win32] (32-bit)  
+   <sub>SHA-256: `4b2b02cf94ff2d8357bd68def2316c613c68ec0229612bbce76253c246129a56`</sub>
+ - [`scrcpy-winarm64-v5.2.zip`][direct-winarm64] (ARM 64-bit)  
+   <sub>SHA-256: `c29af4472dc33d1258188de00f576f8237b654a14e32593b04552bfa3b6c97d4`</sub>
 
 [latest release]: https://github.com/Genymobile/scrcpy/releases/latest
-[direct-win64]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win64-v5.0.1.zip
-[direct-win32]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-win32-v5.0.1.zip
-[direct-winarm64]: https://github.com/Genymobile/scrcpy/releases/download/v5.0.1/scrcpy-winarm64-v5.0.1.zip
+[direct-win64]: https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-win64-v5.2.zip
+[direct-win32]: https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-win32-v5.2.zip
+[direct-winarm64]: https://github.com/Genymobile/scrcpy/releases/download/v5.2/scrcpy-winarm64-v5.2.zip
 
 and extract it.
 

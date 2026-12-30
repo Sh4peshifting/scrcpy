@@ -91,6 +91,21 @@ Note that if no app is started, no content will be rendered, so no video frame
 will be produced at all.
 
 
+## Desktop mode
+
+On Android 17, on some devices (for example Pixel 11), the launcher of the
+virtual display fails to start apps unless the display is eligible for desktop
+mode. To make it eligible, use `--vd-desktop-mode`:
+
+```bash
+scrcpy --new-display --vd-desktop-mode
+```
+
+As a consequence, apps may be opened in floating windows.
+
+This option is incompatible with `--no-vd-system-decorations`.
+
+
 ## Destroy on close
 
 By default, when the virtual display is closed, the running apps are destroyed.
@@ -112,3 +127,15 @@ To make it appear on the local display, use `--display-ime-policy=local`:
 scrcpy --display-id=1 --display-ime-policy=local
 scrcpy --new-display --display-ime-policy=local
 ```
+
+
+## Display name
+
+By default, the virtual display created by scrcpy is named "scrcpy". To give it
+a custom name, use `--vd-name`:
+
+```bash
+scrcpy --new-display --vd-name=mydisplay
+```
+
+This also applies to the virtual display created to mirror an existing display.

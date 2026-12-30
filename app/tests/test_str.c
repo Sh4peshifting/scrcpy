@@ -170,6 +170,11 @@ static void test_utf8_truncate(void) {
 
     count = sc_str_utf8_truncation_index(s, 8);
     assert(count == 7); // no more chars
+
+    // Malformed input (only continuation bytes) must not go before the start
+    const char malformed[] = "\x80\x80\x80\x80";
+    count = sc_str_utf8_truncation_index(malformed, 2);
+    assert(count == 0);
 }
 
 static void test_parse_integer(void) {
@@ -295,13 +300,16 @@ static void test_parse_integer_with_suffix(void) {
 static void test_strlist_contains(void) {
     assert(sc_str_list_contains("a,bc,def", ',', "bc"));
     assert(!sc_str_list_contains("a,bc,def", ',', "b"));
+    assert(!sc_str_list_contains("a,bc,def", ',', "bcd"));
+    assert(!sc_str_list_contains("a,bc,def", ',', "defg"));
     assert(sc_str_list_contains("", ',', ""));
+    assert(!sc_str_list_contains("", ',', "x"));
     assert(sc_str_list_contains("abc,", ',', ""));
     assert(sc_str_list_contains(",abc", ',', ""));
     assert(sc_str_list_contains("abc,,def", ',', ""));
+    assert(!sc_str_list_contains("abc,,def", ',', "xyz"));
     assert(!sc_str_list_contains("abc", ',', ""));
     assert(sc_str_list_contains(",,|x", '|', ",,"));
-    assert(sc_str_list_contains("xyz", '\0', "xyz"));
 }
 
 static void test_wrap_lines(void) {
@@ -342,6 +350,24 @@ static void test_wrap_lines(void) {
     free(formatted);
 }
 
+static void test_wrap_lines_long_word(void) {
+    // A word longer than the available width must not be preceded by an empty
+    // line, even if it is the first word
+    char *formatted = sc_str_wrap_lines("abcdefghij klm", 10, 4);
+    assert(formatted);
+    assert(!strcmp(formatted, "    abcdefghij\n"
+                              "    klm"));
+    free(formatted);
+
+    formatted = sc_str_wrap_lines("ab abcdefghij\n"
+                                  "abcdefghijk", 10, 4);
+    assert(formatted);
+    assert(!strcmp(formatted, "    ab\n"
+                              "    abcdefghij\n"
+                              "    abcdefghijk"));
+    free(formatted);
+}
+
 static void test_index_of_column(void) {
     assert(sc_str_index_of_column("a bc  d", 0, " ") == 0);
     assert(sc_str_index_of_column("a bc  d", 1, " ") == 2);
@@ -376,6 +402,25 @@ static void test_remove_trailing_cr(void) {
     assert(!strcmp(s3, "adb\rdef"));
 }
 
+static void test_to_hex_string(void) {
+    const uint8_t data[] = {0xAB, 0x01, 0xFF};
+
+    char *s = sc_str_to_hex_string(data, 3);
+    assert(s);
+    assert(!strcmp(s, "AB 01 FF"));
+    free(s);
+
+    s = sc_str_to_hex_string(data, 1);
+    assert(s);
+    assert(!strcmp(s, "AB"));
+    free(s);
+
+    s = sc_str_to_hex_string(data, 0);
+    assert(s);
+    assert(!strcmp(s, ""));
+    free(s);
+}
+
 int main(int argc, char *argv[]) {
     (void) argc;
     (void) argv;
@@ -395,7 +440,9 @@ int main(int argc, char *argv[]) {
     test_parse_integer_with_suffix();
     test_strlist_contains();
     test_wrap_lines();
+    test_wrap_lines_long_word();
     test_index_of_column();
     test_remove_trailing_cr();
+    test_to_hex_string();
     return 0;
 }
