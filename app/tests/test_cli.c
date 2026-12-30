@@ -187,7 +187,8 @@ static void test_parse_shortcut_mods(void) {
 static void test_capture_secure(void) {
     struct scrcpy_cli_args args = {.opts = scrcpy_options_default};
     char *argv[] = {"scrcpy", "--capture-secure", "--require-audio", "-K"};
-    assert(scrcpy_parse_args(&args, ARRAY_LEN(argv), argv));
+    bool ok = scrcpy_init_from_argv(&args, ARRAY_LEN(argv), argv);
+    assert(ok);
     assert(args.opts.capture_secure);
     assert(args.opts.audio);
     assert(args.opts.require_audio);
@@ -202,7 +203,8 @@ static void test_capture_secure(void) {
     for (unsigned i = 0; i < ARRAY_LEN(conflicts); ++i) {
         struct scrcpy_cli_args invalid = {.opts = scrcpy_options_default};
         char *bad_argv[] = {"scrcpy", "--capture-secure", (char *) conflicts[i]};
-        assert(!scrcpy_parse_args(&invalid, ARRAY_LEN(bad_argv), bad_argv));
+        ok = scrcpy_init_from_argv(&invalid, ARRAY_LEN(bad_argv), bad_argv);
+        assert(!ok);
     }
 }
 
